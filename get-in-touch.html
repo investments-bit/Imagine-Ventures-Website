@@ -1281,6 +1281,12 @@ p,dd,li,.hv__s,.prect__body p,.hsplit__p,.cring__tipd{letter-spacing:0}
   [data-view="home"] .hero--split .hsplit__h{white-space:nowrap!important}
   [data-view="home"] .hero--split .hsplit__h .hsplit__l{display:inline!important}
 }
+
+/* hero v4: fund block full container width, flush with the rectangles below; more room under the nav */
+@media (min-width:981px){
+  [data-view="home"] .hero--split .hfund{width:100%!important;max-width:none!important;justify-self:stretch!important}
+  [data-view="home"] .hero--split{padding-top:clamp(64px,9vh,120px)!important}
+}
 </style>
 </head>
 <body>
