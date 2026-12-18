@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://imagineventures.in/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://imagineventures.in/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority>
+    <image:image><image:loc>https://imagineventures.in/og-image.png</image:loc></image:image>
+  </url>
+  <url><loc>https://imagineventures.in/why-us</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority>
+  </url>
+  <url><loc>https://imagineventures.in/who-we-back</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority>
+  </url>
+  <url><loc>https://imagineventures.in/portfolio</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority>
+    <image:image><image:loc>https://imagineventures.in/ranveer-superyou-cutout.png</image:loc></image:image>
+    <image:image><image:loc>https://imagineventures.in/ranbir-flux-cutout.png</image:loc></image:image>
+  </url>
+  <url><loc>https://imagineventures.in/team</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://imagineventures.in/dev-bajaj-neu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://imagineventures.in/hiren-rajwani-neu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://imagineventures.in/tripti-banka-neu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://imagineventures.in/jai-desai-neu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://imagineventures.in/vivek-biyani-neu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://imagineventures.in/santosh-desai-neu.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://imagineventures.in/get-in-touch</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority>
+  </url>
 </urlset>
