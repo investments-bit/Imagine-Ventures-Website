@@ -1290,6 +1290,15 @@ p,dd,li,.hv__s,.prect__body p,.hsplit__p,.cring__tipd{letter-spacing:0}
 
 /* nav sits a little lower */
 .nav{padding-top:24px!important}
+
+/* above-the-fold tweaks: fund heading peeks on home; Advisory Board heading visible on team (laptops and up) */
+@media (min-width:981px){
+  [data-view="home"] .hero--split .cring{width:clamp(380px,min(60vw,calc(85.2vh - 114px)),900px)!important}
+  [data-view="team"] .tband:not(.tband--adv){padding-bottom:0!important}
+  [data-view="team"] .tband--adv{padding-top:clamp(28px,3.2vh,44px)!important}
+  [data-view="team"] .pagehead{padding-bottom:0!important}
+  [data-view="team"] .pagehead+.tband{padding-top:clamp(14px,1.6vw,22px)!important}
+}
 </style>
 </head>
 <body>
