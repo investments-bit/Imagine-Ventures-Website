@@ -852,7 +852,7 @@ a.ffound__card:hover .ffound__name{color:var(--red)}
 [data-view="portfolio"] .pagehead{padding-top:clamp(20px,2vw,30px)!important;padding-bottom:clamp(18px,1.8vw,26px)!important}
 [data-view="portfolio"] .pagehead+.band{padding-top:clamp(14px,1.4vw,20px)!important}
 .hv--white{background:#F3F1EE!important;box-shadow:none!important}
-.hv--white:hover,.hv--white:focus-within{box-shadow:inset 0 0 0 2px var(--red)!important}
+.hv--white:hover,.hv--white:focus-within{box-shadow:inset 0 0 0 1.5px var(--red)!important}
 /* floating rounded nav (matches dark theme) */
 .nav{background:transparent!important;border-bottom:0!important;padding:12px var(--gut) 0;pointer-events:none}
 .nav__in{pointer-events:auto;max-width:var(--max);padding-left:22px!important;padding-right:18px!important;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(11,10,10,.10);border-radius:16px;box-shadow:0 10px 30px rgba(11,10,10,.08)}
@@ -1304,7 +1304,264 @@ p,dd,li,.hv__s,.prect__body p,.hsplit__p,.cring__tipd{letter-spacing:0}
 [data-view="team"] .tband--adv .h-lg{font-size:clamp(1.9rem,3.4vw,3.2rem)!important;line-height:1.04!important}
 
 /* Dec 22: full "The fund at a glance" and "Advisory Board" headings above the fold */
-@media(min-width:981px){[data-view="home"] .hero--split .cring{width:clamp(380px,min(60vw,calc(85.2vh - 156px)),900px)!important}[data-view="team"] .tgrid:not(.tgrid--adv)>li:nth-child(even){margin-top:clamp(12px,min(7vw,calc(113.64vh - 900px)),110px)!important}[data-view="team"] .tgrid:not(.tgrid--adv)>li{margin-bottom:10px!important}[data-view="team"] .tband--adv{padding-top:clamp(16px,2vh,44px)!important}[data-view="team"] .tgrid:not(.tgrid--adv){grid-template-columns:repeat(4,minmax(0,min(330px,calc(90.9vh - 360px))))!important;justify-content:space-between}}
+@media(min-width:981px){[data-view="home"] .hero--split .cring{width:clamp(380px,min(60vw,calc(85.2vh - 156px)),900px)!important}[data-view="team"] .tgrid:not(.tgrid--adv)>li:nth-child(even){margin-top:clamp(12px,min(7vw,calc(113.64vh - 900px)),110px)!important}[data-view="team"] .tgrid:not(.tgrid--adv)>li{margin-bottom:10px!important}[data-view="team"] .tband--adv{padding-top:clamp(16px,2vh,44px)!important}[data-view="team"] .tgrid:not(.tgrid--adv){grid-template-columns:repeat(4,minmax(0,min(330px,calc(90.9vh - 290px))))!important;justify-content:space-between}}
+
+/* Dec 22b: one heading size site-wide (matches "The fund at a glance") */
+[data-view="home"] .hero--split .hsplit__h,
+[data-view="home"] .hero--split .hfund .hfund__h,
+[data-view] .pagehead .h-xl,
+[data-view="team"] .tband--adv .h-lg,
+[data-view="why-us"] #why .h-lg,
+[data-view="who-we-back"]>section:first-of-type .h-lg{font-size:clamp(1.6rem,2.4vw,2.6rem)!important;font-weight:700!important;letter-spacing:-.012em!important;line-height:1.1!important}
+/* Dec 22b: normal full-width header (no floating tab), bigger logo */
+.nav{background:#fff!important;border-bottom:1px solid rgba(11,10,10,.10)!important;padding:0!important;pointer-events:auto!important}
+.nav__in{max-width:calc(var(--max) + 2*var(--gut))!important;padding:16px var(--gut)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wm--logo img{height:clamp(36px,3vw,44px)!important}
+@media (min-width:901px){.wm--logo img{height:clamp(44px,3.6vw,54px)!important}}
+@media (max-width:900px){.nav.is-open .nav__links{border-left:0!important;border-right:0!important;border-radius:0!important}}
+
+/* Dec 22c: portfolio filter boxes a bit bigger so descenders (the g in Category/Stage) aren't clipped */
+.bselect select{line-height:1.4!important;padding:15px 48px 15px 22px!important;min-height:54px}
+.bselect::after{right:20px!important}
+.bfilter__clear{line-height:1.4!important}
+.bsearch{min-height:54px;box-sizing:border-box}
+.bsearch input{line-height:1.4!important}
+
+/* Dec 22d: all team + advisory photos ~15% smaller, same column grid */
+@media(min-width:981px){[data-view="team"] .tgrid,[data-view="team"] .tgrid:not(.tgrid--adv){grid-template-columns:repeat(4,minmax(0,min(275px,calc(90.9vh - 290px))))!important;justify-content:space-between!important}}
+
+/* Dec 22e: filter selects - fixed height, no vertical padding, so Chrome/Safari on Mac never clip descenders */
+.bselect select{height:56px!important;min-height:56px!important;padding:0 48px 0 22px!important;line-height:1.6!important;font-size:1rem!important;box-sizing:border-box!important;overflow:visible!important}
+.bsearch{min-height:56px!important;height:56px}
+
+/* Dec 22f: home box text one size, a step below section headings */
+[data-view="home"] .prects__list .prect__h,[data-view="home"] .hfund .fval,[data-view="home"] .hero--split .hfund .wgrid--fund .fval{font-size:clamp(1.3rem,1.9vw,2.1rem)!important;font-weight:700!important;letter-spacing:-.012em!important;line-height:1.15!important}
+
+/* Dec 22g: Why us subline, styled like the Team subline */
+.why__lede{margin-top:clamp(6px,.8vw,12px)!important}
+
+/* Dec 22h: no faded background icons on cards; tight heading-to-subline gap on Why us */
+.hv__wm{display:none!important}
+[data-view="why-us"] #why .h-lg{margin-bottom:0!important}
+#why .stack--lg>.why__lede,#why .wrap>.why__lede{margin-top:-14px!important}
+
+/* Dec 22i: bigger filter boxes */
+.bselect select{height:66px!important;min-height:66px!important;padding:0 58px 0 26px!important;line-height:1.7!important;font-size:1.06rem!important;min-width:150px}
+.bselect::after{right:24px!important}
+.bsearch{min-height:66px!important;height:66px!important}
+
+/* Dec 22j: more space above the logo */
+.nav__in{padding-top:clamp(22px,2.4vw,32px)!important;padding-bottom:16px!important}
+
+/* Dec 22k: filter labels drawn as overlay text so no browser clips descenders; taller boxes */
+.bselect select{height:72px!important;min-height:72px!important;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important}
+.bselect select option{color:#0B0A0A;-webkit-text-fill-color:#0B0A0A}
+.bselect__v{position:absolute;left:26px;right:58px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;font:500 1.06rem/1.5 var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:1px}
+.bsec.band--ink .bselect__v{color:#fff}
+.bsearch{min-height:72px!important;height:72px!important}
+
+/* Dec 22l: numbered cards instead of icons on Why us and Who we back */
+.hv__num{display:block;font:700 clamp(2.4rem,3.6vw,3.6rem)/1 'Inter Tight','Inter',system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
+.hv:not(.hv--ink):not(.hv--red) .hv__num{color:var(--red)}
+
+/* Dec 22m: card numbers match heading size; Think9 link under Why us subline */
+.hv__num{font-size:clamp(1.6rem,2.4vw,2.6rem)!important;letter-spacing:-.012em!important}
+#why .stack--lg>.why__more,#why .wrap>.why__more{margin-top:-18px!important}
+.why__more{margin:0}
+.why__more a{font:500 .98rem/1.4 'Inter Tight','Inter',system-ui,sans-serif;color:var(--red);text-decoration:none}
+.why__more a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Dec 22n: static cards (no hover): number beside heading, write-up always visible below */
+.hv{aspect-ratio:auto!important;min-height:clamp(220px,21vw,300px)}
+.hv:hover,.hv:focus-visible{transform:none!important}
+.hv::before,.hv:hover::before,.hv:focus-within::before{background:none!important}
+.hv .hv__in,.hv:hover .hv__in,.hv:focus-within .hv__in{position:relative!important;inset:auto!important;height:100%;display:grid!important;grid-template-columns:auto 1fr!important;grid-template-rows:auto 1fr!important;grid-template-areas:"n t" "s s"!important;column-gap:14px!important;row-gap:18px!important;align-content:start!important;transition:none!important}
+.hv .hv__in::before{display:none!important;content:none!important}
+.hv .hv__ic,.hv:hover .hv__ic,.hv:focus-within .hv__ic{grid-area:n!important;opacity:1!important;align-self:center!important;overflow:visible}
+.hv .hv__t{grid-area:t!important;align-self:center!important}
+.hv .hv__s,.hv:hover .hv__s,.hv:focus-within .hv__s{grid-area:s!important;opacity:1!important;transform:none!important;max-height:none!important;overflow:visible!important;align-self:start!important;margin:0!important}
+.hv__hint{display:none!important}
+[data-view="why-us"] .hv__s,[data-view="who-we-back"] .hv__s{font-size:clamp(1rem,1.15vw,1.12rem)!important;line-height:1.5!important}
+
+/* Dec 22o: smaller dash in 5-15 Cr */
+.fval__dash{display:inline-block;transform:scaleX(.55);margin:0 .02em;font-weight:600}
+
+/* Dec 22p: no line above card headings; headings on one line */
+.hv .hv__t::before{display:none!important;content:none!important}
+.hv .hv__t{padding-top:0!important;white-space:nowrap!important;font-size:clamp(.82rem,5.1cqw,1.45rem)!important;letter-spacing:.01em!important;min-width:0}
+
+/* Dec 22q: same box size on Why us + Who we back (original 3:4), number + title same size on one line, write-up at bottom */
+.hv{aspect-ratio:3/4!important;min-height:0!important}
+.hv .hv__t,.hv .hv__num{font:700 5.8cqw/1.1 'Inter Tight','Inter',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:-.01em!important;white-space:nowrap!important}
+.hv .hv__s,.hv:hover .hv__s,.hv:focus-within .hv__s{align-self:end!important}
+@media (max-width:600px){.hv{aspect-ratio:auto!important;min-height:300px!important}.hv .hv__t,.hv .hv__num{font-size:1.35rem!important}}
+
+/* Dec 22r: icons back, between heading and write-up; bigger text in all seven cards */
+.hv .hv__in,.hv:hover .hv__in,.hv:focus-within .hv__in{grid-template-areas:"n t" "i i" "s s"!important;grid-template-rows:auto 1fr auto!important}
+.hv .hv__wm{display:flex!important;grid-area:i!important;position:static!important;inset:auto!important;transform:none!important;opacity:1!important;width:auto!important;height:auto!important;align-items:center;justify-content:flex-start;pointer-events:none}
+.hv .hv__wm svg{position:static!important;width:clamp(44px,15cqw,72px)!important;height:auto!important;color:#fff!important;stroke:#fff;opacity:1!important;transform:none!important}
+.hv--white .hv__wm svg{color:var(--red)!important;stroke:var(--red)}
+.hv .hv__t,.hv .hv__num{font-size:6.3cqw!important;letter-spacing:-.02em!important}
+[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{font-size:clamp(1.05rem,6cqw,1.32rem)!important;line-height:1.45!important}
+@media (max-width:600px){.hv .hv__t,.hv .hv__num{font-size:1.45rem!important}[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{font-size:1.1rem!important}}
+.hv .hv__in{padding-left:clamp(16px,7cqw,30px)!important;padding-right:clamp(10px,4cqw,22px)!important}
+.hv .hv__in{column-gap:10px!important}
+
+/* Dec 22s: bigger icon, top-right corner of each card; heading row under it; write-up at bottom */
+.hv .hv__in,.hv:hover .hv__in,.hv:focus-within .hv__in{grid-template-areas:"i i" "n t" "x x" "s s"!important;grid-template-rows:auto auto 1fr auto!important;row-gap:14px!important}
+.hv .hv__wm{justify-content:flex-end!important;margin:calc(-1 * clamp(4px,2cqw,10px)) calc(-1 * clamp(2px,1.5cqw,8px)) 0 0}
+.hv .hv__wm svg{width:clamp(64px,26cqw,120px)!important;stroke-width:1.6}
+.hv .hv__s{grid-area:s!important}
+
+/* Dec 22t: headings back at the top; smaller icon sits in the top-right corner beside the heading, never overlapping it */
+.hv .hv__in,.hv:hover .hv__in,.hv:focus-within .hv__in{grid-template-areas:"n t" "x x" "s s"!important;grid-template-rows:auto 1fr auto!important;row-gap:14px!important}
+.hv .hv__wm{position:absolute!important;top:clamp(18px,7cqw,30px)!important;right:clamp(12px,5cqw,24px)!important;left:auto!important;bottom:auto!important;margin:0!important;grid-area:auto!important;display:block!important}
+.hv .hv__wm svg{width:clamp(30px,12cqw,46px)!important;height:auto!important}
+.hv .hv__t{padding-right:calc(clamp(30px,12cqw,46px) + 8px)!important}
+.hv .hv__t,.hv .hv__num{font-size:5.6cqw!important}
+.hv .hv__in>.hv__ic,.hv .hv__in>.hv__t{align-self:start!important;min-height:clamp(30px,12cqw,46px);display:flex!important;align-items:center}
+@media (max-width:600px){.hv .hv__t,.hv .hv__num{font-size:1.35rem!important}.hv .hv__wm svg{width:40px!important}.hv .hv__t{padding-right:48px!important}}
+
+/* Dec 22u: all four team photos on one level (no stagger) */
+[data-view="team"] .tgrid>li,[data-view="team"] .tgrid>li:nth-child(even),[data-view="team"] .tgrid:not(.tgrid--adv)>li:nth-child(even){margin-top:0!important}
+
+/* Dec 22v: bigger card headings, slightly smaller corner icon, rocket for Product Innovation */
+.hv .hv__t,.hv .hv__num{font-size:6.6cqw!important}
+.hv .hv__wm svg{width:clamp(26px,9.5cqw,40px)!important}
+.hv .hv__t{padding-right:calc(clamp(26px,9.5cqw,40px) + 6px)!important}
+.hv .hv__in>.hv__ic,.hv .hv__in>.hv__t{min-height:clamp(26px,9.5cqw,40px)}
+@media (max-width:600px){.hv .hv__t,.hv .hv__num{font-size:1.45rem!important}.hv .hv__wm svg{width:38px!important}.hv .hv__t{padding-right:46px!important}}
+
+.hv .hv__t,.hv .hv__num{letter-spacing:-.03em!important}
+.hv .hv__in{column-gap:8px!important}
+
+/* Dec 22w: icon sits in the heading row (same line, vertically centred), right-aligned */
+.hv .hv__in,.hv:hover .hv__in,.hv:focus-within .hv__in{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"n t i" "x x x" "s s s"!important}
+.hv .hv__wm{position:static!important;grid-area:i!important;align-self:center!important;justify-self:end!important;display:flex!important;margin:0!important}
+.hv .hv__t{padding-right:0!important}
+.hv .hv__in>.hv__ic,.hv .hv__in>.hv__t,.hv .hv__wm{align-self:center!important}
+
+/* Dec 22x: bigger card icons, shorter boxes, puzzle icon for Product Innovation */
+.hv,[data-view="why-us"] .hv,[data-view="who-we-back"] .hv,[data-view] .hvgrid .hv{aspect-ratio:3/3.85!important}
+.hv .hv__wm svg{width:clamp(34px,13cqw,56px)!important}
+.hv .hv__in>.hv__ic,.hv .hv__in>.hv__t{min-height:clamp(34px,13cqw,56px)}
+.hv .hv__t,.hv .hv__num{font-size:6.3cqw!important;letter-spacing:-.03em!important}
+.hv .hv__in{column-gap:6px!important}
+@media (max-width:600px){.hv{aspect-ratio:auto!important;min-height:260px!important}.hv .hv__wm svg{width:46px!important}}
+
+/* Dec 22y: no layout shift on hover; icons optically level with headings */
+.hv .hv__in,.hv:hover .hv__in,.hv:focus-within .hv__in{column-gap:6px!important;padding:clamp(20px,2.2vw,32px) clamp(10px,4cqw,22px) clamp(20px,2.2vw,32px) clamp(16px,7cqw,30px)!important}
+.hv .hv__wm,.hv:hover .hv__wm,.hv:focus-within .hv__wm{opacity:1!important;transform:translateY(-.9cqw)!important}
+
+/* Dec 22z: all cards on Why us and Who we back on one level (no stagger), a little taller */
+.hvgrid>.hv,.hvgrid>.hv:nth-child(n),.hv:nth-child(1),.hv:nth-child(2),.hv:nth-child(3),.hv:nth-child(4){margin-top:0!important}
+.hv,[data-view="why-us"] .hv,[data-view="who-we-back"] .hv,[data-view] .hvgrid .hv{aspect-ratio:3/4!important}
+.hvgrid{align-items:start!important}
+[data-view="why-us"] .hvgrid{padding-bottom:clamp(8px,1.2vw,16px)!important}
+
+/* Dec 22aa: Why us boxes narrower (more space between), same height */
+@media (min-width:1001px){[data-view="why-us"] .hvgrid{column-gap:clamp(24px,4.4vw,72px)!important}[data-view="why-us"] .hvgrid .hv{aspect-ratio:3/4.42!important}}
+
+/* Dec 22ab: bigger card headings on Why us + Who we back */
+.hv .hv__t,.hv .hv__num{font-size:7.2cqw!important}
+@media (max-width:600px){.hv .hv__t,.hv .hv__num{font-size:1.55rem!important}}
+[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{font-size:clamp(1.12rem,6.5cqw,1.42rem)!important}
+@media (max-width:600px){[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{font-size:1.18rem!important}}
+
+/* Dec 22ad: card headings +1pt */
+.hv .hv__t,.hv .hv__num{font-size:7.6cqw!important}
+@media (max-width:600px){.hv .hv__t,.hv .hv__num{font-size:1.63rem!important}}
+
+/* Dec 22ae: icon below the heading, above the write-up, left-aligned */
+.hv .hv__in,.hv:hover .hv__in,.hv:focus-within .hv__in{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"n t" "i i" "s s"!important;grid-template-rows:auto 1fr auto!important}
+.hv .hv__wm,.hv:hover .hv__wm,.hv:focus-within .hv__wm{grid-area:i!important;justify-self:start!important;align-self:center!important;transform:none!important}
+.hv .hv__wm svg{width:clamp(54px,24cqw,100px)!important}
+
+/* Dec 22ak: Why us + Who we back boxes lift on hover like home boxes */
+[data-view="why-us"] .hv,[data-view="who-we-back"] .hv{transition:transform .3s!important}
+[data-view="why-us"] .hv:hover,[data-view="who-we-back"] .hv:hover{transform:translateY(-4px)!important}
+@media (prefers-reduced-motion:reduce){[data-view="why-us"] .hv:hover,[data-view="who-we-back"] .hv:hover{transform:none!important}}
+
+/* Dec 22ao: box heading + number font matched to home page box headings */
+[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t,[data-view="why-us"] .hv .hv__num,[data-view="who-we-back"] .hv .hv__num{font-family:"Inter Tight",Inter,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.012em!important;line-height:1.15!important}
+@media (max-width:760px){[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t,[data-view="why-us"] .hv .hv__num,[data-view="who-we-back"] .hv .hv__num{font-size:1.3rem!important}}
+
+/* Dec 22ap: icon as blurred background watermark in the middle of each card (like live site) */
+[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm,[data-view="why-us"] .hv:hover .hv__wm,[data-view="who-we-back"] .hv:hover .hv__wm{display:block!important;position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:58%!important;height:auto!important;transform:translate(-50%,-50%)!important;opacity:.14!important;filter:blur(2.5px)!important;pointer-events:none!important;z-index:0!important;padding:0!important;grid-area:auto!important}
+[data-view="why-us"] .hv .hv__wm svg,[data-view="who-we-back"] .hv .hv__wm svg{width:100%!important;height:auto!important;stroke-width:1.2}
+[data-view="why-us"] .hv--white .hv__wm,[data-view="who-we-back"] .hv--white .hv__wm{opacity:.18!important}
+[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in{position:relative;z-index:1}
+[data-view="why-us"] .hv .hv__in,[data-view="why-us"] .hv:hover .hv__in,[data-view="who-we-back"] .hv .hv__in,[data-view="who-we-back"] .hv:hover .hv__in{grid-template-areas:"n t" "s s"!important;grid-template-columns:auto minmax(0,1fr)!important}
+
+/* Dec 22aq: background icon clearer, sits in the gap between heading and write-up */
+[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm,[data-view="why-us"] .hv:hover .hv__wm,[data-view="who-we-back"] .hv:hover .hv__wm{opacity:.3!important;filter:blur(1px)!important;top:var(--wmY,50%)!important;width:var(--wmW,58%)!important}
+[data-view="why-us"] .hv--white .hv__wm,[data-view="who-we-back"] .hv--white .hv__wm{opacity:.35!important}
+
+/* Dec 22ar: staggered (non-parallel) cards again, as before */
+@media (min-width:761px){
+[data-view="why-us"] .hvgrid .hv:nth-child(1),[data-view="who-we-back"] .hvgrid .hv:nth-child(1){margin-top:clamp(40px,5vw,80px)!important}
+[data-view="why-us"] .hvgrid .hv:nth-child(2),[data-view="who-we-back"] .hvgrid .hv:nth-child(2){margin-top:0!important}
+[data-view="why-us"] .hvgrid .hv:nth-child(3),[data-view="who-we-back"] .hvgrid .hv:nth-child(3){margin-top:clamp(40px,5vw,80px)!important}
+[data-view="why-us"] .hvgrid .hv:nth-child(4){margin-top:clamp(80px,10vw,160px)!important}
+[data-view="why-us"] .hvgrid,[data-view="who-we-back"] .hvgrid{align-items:start!important}}
+
+/* Dec 22as: Why us + Who we back cards replicated from V3 (icon top-right beside heading, no background icon, no hover shift) */
+[data-view="why-us"] .hv,[data-view="who-we-back"] .hv{aspect-ratio:3/3.6!important;container-type:inline-size!important}
+[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in,[data-view="why-us"] .hv:hover .hv__in,[data-view="who-we-back"] .hv:hover .hv__in,[data-view="why-us"] .hv:focus-within .hv__in,[data-view="who-we-back"] .hv:focus-within .hv__in{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"n t i" "x x x" "s s s"!important;grid-template-rows:auto 1fr auto!important;column-gap:6px!important;row-gap:0!important;align-items:start!important;padding:9.87cqw 4.55cqw 9.87cqw 7.97cqw!important}
+[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t,[data-view="why-us"] .hv .hv__num,[data-view="who-we-back"] .hv .hv__num{font-size:7.17cqw!important;line-height:1.8!important;letter-spacing:-.02em!important}
+[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{font-size:clamp(1rem,6.83cqw,1.3rem)!important;line-height:1.28!important;align-self:end!important;max-width:none!important}
+[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm,[data-view="why-us"] .hv:hover .hv__wm,[data-view="who-we-back"] .hv:hover .hv__wm{display:flex!important;position:static!important;grid-area:i!important;transform:none!important;filter:none!important;opacity:1!important;width:12.9cqw!important;height:12.9cqw!important;padding:0!important;align-items:center;justify-content:flex-end;justify-self:end!important;align-self:start!important}
+[data-view="why-us"] .hv .hv__wm svg,[data-view="who-we-back"] .hv .hv__wm svg{width:100%!important;height:100%!important;stroke-width:2}
+[data-view="why-us"] .hv--red .hv__wm svg,[data-view="who-we-back"] .hv--red .hv__wm svg,[data-view="why-us"] .hv--ink .hv__wm svg,[data-view="who-we-back"] .hv--ink .hv__wm svg{color:#fff!important}
+[data-view="why-us"] .hv--white .hv__wm svg,[data-view="who-we-back"] .hv--white .hv__wm svg{color:var(--red)!important}
+@media (max-width:760px){[data-view="why-us"] .hv,[data-view="who-we-back"] .hv{aspect-ratio:auto!important;min-height:300px}[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t,[data-view="why-us"] .hv .hv__num,[data-view="who-we-back"] .hv .hv__num{font-size:1.3rem!important;line-height:1.5!important}[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm{width:36px!important;height:36px!important}}
+
+/* Dec 22at: V3 card size/gaps */
+@media (min-width:761px){[data-view="why-us"] .hvgrid,[data-view="who-we-back"] .hvgrid{column-gap:clamp(14px,1.6vw,26px)!important}
+[data-view="why-us"] .hvgrid .hv,[data-view="who-we-back"] .hvgrid .hv{min-height:0!important;height:auto!important}}
+[data-view="who-we-back"] .hvgrid{column-gap:clamp(24px,4vw,52px)!important}
+
+[data-view="why-us"] .hvgrid .hv,[data-view="who-we-back"] .hvgrid .hv,[data-view="why-us"] .hvgrid .hv.hv,[data-view="who-we-back"] .hvgrid .hv.hv{aspect-ratio:3/3.6!important}
+@media (max-width:760px){[data-view="why-us"] .hvgrid .hv.hv,[data-view="who-we-back"] .hvgrid .hv.hv{aspect-ratio:auto!important;min-height:300px!important}}
+
+/* Dec 22au: hover border on every card: red + black cards off-white, off-white card red */
+[data-view="why-us"] .hv,[data-view="who-we-back"] .hv{transition:transform .3s,box-shadow .25s!important}
+[data-view="why-us"] .hv.hv--red:hover,[data-view="who-we-back"] .hv.hv--red:hover,[data-view="why-us"] .hv.hv--red:focus-within,[data-view="who-we-back"] .hv.hv--red:focus-within,
+[data-view="why-us"] .hv.hv--ink:hover,[data-view="who-we-back"] .hv.hv--ink:hover,[data-view="why-us"] .hv.hv--ink:focus-within,[data-view="who-we-back"] .hv.hv--ink:focus-within{box-shadow:inset 0 0 0 1.5px #F3F1EE!important}
+
+/* Dec 22av: icon vertically centred on heading line (mobile too) */
+[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in,[data-view="why-us"] .hv:hover .hv__in,[data-view="who-we-back"] .hv:hover .hv__in{align-items:center!important}
+[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm,[data-view="why-us"] .hv:hover .hv__wm,[data-view="who-we-back"] .hv:hover .hv__wm{align-self:center!important}
+[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{align-self:end!important}
+
+/* Dec 22aw: icons nudged left (right padding matches left) */
+[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in,[data-view="why-us"] .hv:hover .hv__in,[data-view="who-we-back"] .hv:hover .hv__in,[data-view="why-us"] .hv:focus-within .hv__in,[data-view="who-we-back"] .hv:focus-within .hv__in{padding-right:7.97cqw!important}
+
+/* Dec 22ax: hover borders: red card black, black card red, off-white card red */
+[data-view="why-us"] .hv.hv--red:hover,[data-view="who-we-back"] .hv.hv--red:hover,[data-view="why-us"] .hv.hv--red:focus-within,[data-view="who-we-back"] .hv.hv--red:focus-within{box-shadow:inset 0 0 0 1.5px #0B0A0A!important}
+[data-view="why-us"] .hv.hv--ink:hover,[data-view="who-we-back"] .hv.hv--ink:hover,[data-view="why-us"] .hv.hv--ink:focus-within,[data-view="who-we-back"] .hv.hv--ink:focus-within{box-shadow:inset 0 0 0 1.5px var(--red)!important}
+
+/* Dec 22ay: icon sits right after the heading text (merged with heading) */
+[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in,[data-view="why-us"] .hv:hover .hv__in,[data-view="who-we-back"] .hv:hover .hv__in,[data-view="why-us"] .hv:focus-within .hv__in,[data-view="who-we-back"] .hv:focus-within .hv__in{grid-template-columns:auto auto minmax(0,1fr)!important}
+[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm,[data-view="why-us"] .hv:hover .hv__wm,[data-view="who-we-back"] .hv:hover .hv__wm{justify-self:start!important;justify-content:flex-start!important;margin-left:clamp(6px,3cqw,12px)!important;width:10cqw!important;height:10cqw!important}
+@media (max-width:760px){[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm{width:30px!important;height:30px!important;margin-left:10px!important}}
+
+/* Dec 22az: no underline on highlights in card write-ups */
+[data-view="why-us"] .hv .hv__s strong,[data-view="who-we-back"] .hv .hv__s strong,[data-view="why-us"] .hv .hv__s b,[data-view="why-us"] .hv .hv__s a{text-decoration:none!important;border-bottom:0!important;background-image:none!important;box-shadow:none!important}
+
+/* Dec 22ba: Why us cards a bit taller */
+@media (min-width:761px){[data-view="why-us"] .hvgrid .hv.hv{aspect-ratio:3/4!important}}
+
+/* Dec 22bb: headings red on the off-white cards (Brand Strategy, Retail & Distribution, Brand Resonance) */
+[data-view="why-us"] .hv--white .hv__t,[data-view="who-we-back"] .hv--white .hv__t,[data-view="why-us"] .hv--white:hover .hv__t,[data-view="who-we-back"] .hv--white:hover .hv__t{color:var(--red)!important}
+
+/* Dec 22bc: Why us write-ups one colour; highlights bold only */
+[data-view="why-us"] .hv .hv__s strong,[data-view="why-us"] .hv .hv__s b,[data-view="why-us"] .hv .hv__s em,[data-view="why-us"] .hv .hv__s span,[data-view="why-us"] .hv .hv__s a{color:inherit!important;font-weight:700!important;font-style:normal!important;text-decoration:none!important}
+
+/* Dec 22bd: Safari-proof filter labels: hide native select text, overlay label on top, no clipping */
+.bselect select{-webkit-appearance:none!important;appearance:none!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.bselect select option{color:#0B0A0A;-webkit-text-fill-color:#0B0A0A}
+.bselect__v{z-index:2!important;overflow:visible!important;line-height:1.6!important;padding-bottom:3px!important;height:auto!important}
 </style>
 </head>
 <body>
@@ -1331,7 +1588,7 @@ p,dd,li,.hv__s,.prect__body p,.hsplit__p,.cring__tipd{letter-spacing:0}
   <section class="band pagehead">
     <div class="wrap">
       <h1 class="h-xl">The Team<span class="dot" aria-hidden="true"></span></h1>
-      <p class="lede">A team that understands the pulse of Indian consumers.</p>
+      <p class="lede">Deep consumer operating and investing experience.</p>
     </div>
   </section>
 
@@ -1670,5 +1927,8 @@ go(0);start();})();
 (function(){function fit(){document.querySelectorAll('.hv__t').forEach(function(h){var r=document.createRange();r.selectNodeContents(h);var w=0;Array.prototype.forEach.call(r.getClientRects(),function(c){w=Math.max(w,c.width)});var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;if(w)h.style.setProperty('--tw',Math.ceil(w/ (h.getBoundingClientRect().width/h.offsetWidth||z))+'px')})}
 window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,300);})();
 </script>
+<script>(function(){function init(){document.querySelectorAll('.bselect select').forEach(function(sel){if(sel.parentNode.querySelector('.bselect__v'))return;var v=document.createElement('span');v.className='bselect__v';v.setAttribute('aria-hidden','true');sel.parentNode.appendChild(v);function u(){var o=sel.options[sel.selectedIndex];v.textContent=o?o.text:''}u();sel.addEventListener('change',u);sel.addEventListener('input',u);setInterval(u,400)})}if(document.readyState!='loading')init();else document.addEventListener('DOMContentLoaded',init)})();</script>
+<script>/* Dec 22aq: centre background icon between heading and write-up */
+(function(){function fit(){[].forEach(function(c){var w=c.querySelector('.hv__wm'),t=c.querySelector('.hv__t'),d=c.querySelector('.hv__s'),i=c.querySelector('.hv__in');if(!w||!t||!d||!i||!c.offsetWidth)return;var r=i.getBoundingClientRect(),z=r.height/i.offsetHeight||1,a=(t.getBoundingClientRect().bottom-r.top)/z,b=(d.getBoundingClientRect().top-r.top)/z,g=b-a;if(g<20)return;var sz=Math.min(i.offsetWidth*.48,g*.66);i.style.setProperty('--wmY',(a+g/2)+'px');i.style.setProperty('--wmW',sz+'px')})}window.addEventListener('load',fit);window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});document.addEventListener('click',function(){setTimeout(fit,120)});setTimeout(fit,300)})();</script>
 </body>
 </html>
