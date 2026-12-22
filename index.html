@@ -1563,6 +1563,53 @@ p,dd,li,.hv__s,.prect__body p,.hsplit__p,.cring__tipd{letter-spacing:0}
 .bselect select{-webkit-appearance:none!important;appearance:none!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
 .bselect select option{color:#0B0A0A;-webkit-text-fill-color:#0B0A0A}
 .bselect__v{z-index:2!important;overflow:visible!important;line-height:1.6!important;padding-bottom:3px!important;height:auto!important}
+
+/* Dec 22be: Think9-style focus: hovering a card fades + blurs the others */
+@media (hover:hover){
+[data-view="why-us"] .hvgrid .hv,[data-view="who-we-back"] .hvgrid .hv{transition:transform .3s,box-shadow .25s,opacity .6s,filter .6s!important}
+[data-view="why-us"] .hvgrid:has(.hv:hover) .hv:not(:hover),[data-view="who-we-back"] .hvgrid:has(.hv:hover) .hv:not(:hover){opacity:.49!important;filter:blur(2px)!important}}
+@media (prefers-reduced-motion:reduce){[data-view="why-us"] .hvgrid:has(.hv:hover) .hv:not(:hover),[data-view="who-we-back"] .hvgrid:has(.hv:hover) .hv:not(:hover){filter:none!important}}
+
+/* Dec 22bf: Think9-style card layout: big number top-left, icon top-right, heading + write-up at the bottom */
+[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in,[data-view="why-us"] .hv:hover .hv__in,[data-view="who-we-back"] .hv:hover .hv__in,[data-view="why-us"] .hv:focus-within .hv__in,[data-view="who-we-back"] .hv:focus-within .hv__in{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"n i" "x x" "t t" "s s"!important;grid-template-rows:auto 1fr auto auto!important;row-gap:0!important;align-items:start!important}
+[data-view="why-us"] .hv .hv__ic,[data-view="who-we-back"] .hv .hv__ic{grid-area:n!important;align-self:start!important}
+[data-view="why-us"] .hv .hv__num,[data-view="who-we-back"] .hv .hv__num{font-size:clamp(2.6rem,19cqw,4.6rem)!important;line-height:.9!important;font-weight:600!important;letter-spacing:-.03em!important}
+[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t,[data-view="why-us"] .hv:hover .hv__t,[data-view="who-we-back"] .hv:hover .hv__t{grid-area:t!important;white-space:normal!important;line-height:1.05!important;font-size:clamp(1.3rem,8.6cqw,1.9rem)!important;margin:0 0 clamp(10px,4.5cqw,16px)!important;min-height:0!important}
+[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{grid-area:s!important;align-self:end!important}
+[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm,[data-view="why-us"] .hv:hover .hv__wm,[data-view="who-we-back"] .hv:hover .hv__wm{grid-area:i!important;align-self:start!important;justify-self:end!important;margin:0!important;width:12cqw!important;height:12cqw!important}
+@media (max-width:760px){[data-view="why-us"] .hv .hv__num,[data-view="who-we-back"] .hv .hv__num{font-size:3.4rem!important}[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t{font-size:1.5rem!important}[data-view="why-us"] .hv .hv__wm,[data-view="who-we-back"] .hv .hv__wm{width:40px!important;height:40px!important}[data-view="why-us"] .hvgrid .hv.hv,[data-view="who-we-back"] .hvgrid .hv.hv{min-height:340px!important}}
+
+@media (max-width:760px){[data-view="why-us"] .hvgrid .hv.hv,[data-view="who-we-back"] .hvgrid .hv.hv{display:flex!important;flex-direction:column}[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in{flex:1 1 auto!important;min-height:340px!important;height:auto!important;position:relative!important;inset:auto!important}}
+
+/* Dec 22bg: card size/shape matched to Think9 cards: 16px gaps, ~1:1.38 tall, 12px radius, 20px padding */
+@media (min-width:761px){
+[data-view="why-us"] .hvgrid,[data-view="who-we-back"] .hvgrid{column-gap:16px!important;gap:16px!important}
+[data-view="why-us"] .hvgrid .hv.hv,[data-view="who-we-back"] .hvgrid .hv.hv{aspect-ratio:1/1.376!important;border-radius:12px!important}
+[data-view="who-we-back"] .hvgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:calc((100% - 48px)*.75 + 32px)!important;margin-left:auto!important;margin-right:auto!important}}
+[data-view="why-us"] .hv,[data-view="who-we-back"] .hv{border-radius:12px!important}
+[data-view="why-us"] .hv .hv__in,[data-view="who-we-back"] .hv .hv__in,[data-view="why-us"] .hv:hover .hv__in,[data-view="who-we-back"] .hv:hover .hv__in,[data-view="why-us"] .hv:focus-within .hv__in,[data-view="who-we-back"] .hv:focus-within .hv__in{padding:clamp(18px,7cqw,22px)!important;padding-top:clamp(26px,10cqw,32px)!important}
+[data-view="why-us"] .hv .hv__ic,[data-view="who-we-back"] .hv .hv__ic{padding-left:clamp(6px,3cqw,10px)}
+
+/* Dec 22bh: cards level (no stagger) and taller */
+@media (min-width:761px){
+[data-view="why-us"] .hvgrid .hv.hv,[data-view="who-we-back"] .hvgrid .hv.hv,[data-view="why-us"] .hvgrid .hv:nth-child(n),[data-view="who-we-back"] .hvgrid .hv:nth-child(n){margin-top:0!important;aspect-ratio:1/1.55!important}}
+
+/* Dec 22bi: smaller cards in a narrower centred row, like Think9 (~78% of the page) */
+@media (min-width:761px){
+[data-view="why-us"] .hvgrid{max-width:min(1150px,90vw)!important;margin-left:auto!important;margin-right:auto!important}
+[data-view="who-we-back"] .hvgrid{max-width:calc(min(1150px,90vw)*.75 - 4px)!important}
+[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{font-size:clamp(.92rem,6.2cqw,1.05rem)!important;line-height:1.35!important}}
+
+/* Dec 22bj: headings aligned across cards (write-up blocks equalised by script) */
+[data-view="why-us"] .hv .hv__s,[data-view="who-we-back"] .hv .hv__s{align-self:stretch!important}
+
+[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t{align-items:flex-start!important;box-sizing:border-box}
+
+[data-view="why-us"] .hv .hv__t,[data-view="who-we-back"] .hv .hv__t,[data-view="why-us"] .hv:hover .hv__t,[data-view="who-we-back"] .hv:hover .hv__t{align-self:start!important}
+
+/* Dec 22bk: portfolio card details one point bigger */
+.bcard__meta dt{font-size:13.8px!important}
+.bcard__meta dd,.bcard__why dd{font-size:15.7px!important}
 </style>
 </head>
 <body>
@@ -1930,5 +1977,8 @@ window.addEventListener('resize',fit);window.addEventListener('hashchange',funct
 <script>(function(){function init(){document.querySelectorAll('.bselect select').forEach(function(sel){if(sel.parentNode.querySelector('.bselect__v'))return;var v=document.createElement('span');v.className='bselect__v';v.setAttribute('aria-hidden','true');sel.parentNode.appendChild(v);function u(){var o=sel.options[sel.selectedIndex];v.textContent=o?o.text:''}u();sel.addEventListener('change',u);sel.addEventListener('input',u);setInterval(u,400)})}if(document.readyState!='loading')init();else document.addEventListener('DOMContentLoaded',init)})();</script>
 <script>/* Dec 22aq: centre background icon between heading and write-up */
 (function(){function fit(){[].forEach(function(c){var w=c.querySelector('.hv__wm'),t=c.querySelector('.hv__t'),d=c.querySelector('.hv__s'),i=c.querySelector('.hv__in');if(!w||!t||!d||!i||!c.offsetWidth)return;var r=i.getBoundingClientRect(),z=r.height/i.offsetHeight||1,a=(t.getBoundingClientRect().bottom-r.top)/z,b=(d.getBoundingClientRect().top-r.top)/z,g=b-a;if(g<20)return;var sz=Math.min(i.offsetWidth*.48,g*.66);i.style.setProperty('--wmY',(a+g/2)+'px');i.style.setProperty('--wmW',sz+'px')})}window.addEventListener('load',fit);window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});document.addEventListener('click',function(){setTimeout(fit,120)});setTimeout(fit,300)})();</script>
+<script>/* Dec 22bj: equalise write-up heights so card headings line up */
+(function(){function eq(){document.querySelectorAll('[data-view="why-us"] .hvgrid,[data-view="who-we-back"] .hvgrid').forEach(function(g){['.hv__s','.hv__t'].forEach(function(q){var ss=g.querySelectorAll(q);ss.forEach(function(e){e.style.removeProperty('min-height')});if(!g.offsetWidth||window.innerWidth<=760)return;var m=0;ss.forEach(function(e){m=Math.max(m,e.offsetHeight)});ss.forEach(function(e){e.style.setProperty('min-height',m+'px','important')})})})}
+window.addEventListener('load',eq);window.addEventListener('resize',eq);window.addEventListener('hashchange',function(){setTimeout(eq,60)});document.addEventListener('click',function(){setTimeout(eq,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);setTimeout(eq,300)})();</script>
 </body>
 </html>
