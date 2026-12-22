@@ -1303,6 +1303,9 @@ p,dd,li,.hv__s,.prect__body p,.hsplit__p,.cring__tipd{letter-spacing:0}
 
 /* Advisory Board heading matches The Team heading size */
 [data-view="team"] .tband--adv .h-lg{font-size:clamp(1.9rem,3.4vw,3.2rem)!important;line-height:1.04!important}
+
+/* Dec 22: full "The fund at a glance" and "Advisory Board" headings above the fold */
+@media(min-width:981px){[data-view="home"] .hero--split .cring{width:clamp(380px,min(60vw,calc(85.2vh - 156px)),900px)!important}[data-view="team"] .tgrid:not(.tgrid--adv)>li:nth-child(even){margin-top:clamp(12px,min(7vw,calc(113.64vh - 900px)),110px)!important}[data-view="team"] .tgrid:not(.tgrid--adv)>li{margin-bottom:10px!important}[data-view="team"] .tband--adv{padding-top:clamp(16px,2vh,44px)!important}[data-view="team"] .tgrid:not(.tgrid--adv){grid-template-columns:repeat(4,minmax(0,min(330px,calc(90.9vh - 360px))))!important;justify-content:space-between}}
 </style>
 </head>
 <body>
